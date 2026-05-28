@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science: Why & How? — History & Methods Study Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e;
+  --bg-soft:#121218;
+  --panel:#16161d;
+  --panel-2:#1c1c25;
+  --ink:#ece8df;
+  --ink-soft:#b9b3a6;
+  --ink-faint:#8a857a;
+  --line:#2a2a34;
+  --gold:#d4af37;
+  --gold-soft:#e6cf8a;
+  /* branch hues */
+  --b1:#d4af37; /* Why Science */
+  --b2:#5cb8a8; /* Epistemology */
+  --b3:#e0915c; /* Science vs Common Sense */
+  --b4:#8497d9; /* Reasoning */
+  --b5:#9cc176; /* Laws/Theories/Models */
+  --b6:#d089b0; /* Causation */
+  --b7:#b497d6; /* The Empirical Cycle */
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -5%, rgba(212,175,55,.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(92,184,168,.05), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.6;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:120px;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+
+/* ---------- Header ---------- */
+header.hero{
+  padding:74px 0 30px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.kicker{
+  font-family:var(--sans);
+  font-weight:500;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  font-size:.7rem;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+h1.title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2.6rem,6vw,4.6rem);
+  line-height:1.02;
+  letter-spacing:-.01em;
+}
+h1.title em{font-style:italic;color:var(--gold-soft)}
+.subtitle{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(1.1rem,2.4vw,1.55rem);
+  color:var(--ink-soft);
+  margin-top:14px;
+  max-width:760px;
+}
+.sourceline{
+  margin-top:22px;font-size:.82rem;color:var(--ink-faint);
+  letter-spacing:.04em;
+}
+
+/* ---------- Section scaffolding ---------- */
+section{padding:64px 0 8px}
+.sec-num{
+  font-family:var(--serif);font-style:italic;
+  font-size:1.05rem;color:var(--gold);letter-spacing:.05em;
+}
+h2.sec-title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.9rem,4.2vw,3rem);
+  letter-spacing:-.01em;line-height:1.05;margin:4px 0 6px;
+}
+.sec-lead{
+  font-family:var(--serif);font-style:italic;font-size:1.2rem;
+  color:var(--ink-soft);max-width:820px;margin-bottom:30px;
+}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:8px 0 28px;opacity:.5}
+
+/* ---------- Big picture cards ---------- */
+.bp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:8px 0 34px}
+.bp-card{
+  background:linear-gradient(180deg,var(--panel),var(--bg-soft));
+  border:1px solid var(--line);border-radius:14px;padding:24px 22px;
+  position:relative;
+}
+.bp-card::before{
+  content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;
+  background:var(--gold);border-radius:3px;
+}
+.bp-card h3{
+  font-family:var(--sans);font-weight:600;font-size:.74rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:12px;padding-left:6px;
+}
+.bp-card p{font-size:.95rem;color:var(--ink-soft);padding-left:6px}
+.bp-card.q::before{background:var(--b2)}
+.bp-card.q h3{color:var(--b2)}
+.bp-card.why::before{background:var(--b3)}
+.bp-card.why h3{color:var(--b3)}
+.bp-card.field::before{background:var(--b4)}
+.bp-card.field h3{color:var(--b4)}
+
+/* ---------- Mind map ---------- */
+.mapwrap{
+  background:radial-gradient(900px 480px at 50% 40%,rgba(212,175,55,.05),transparent 70%),var(--bg-soft);
+  border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0 8px;overflow:hidden;
+}
+.mapwrap svg{width:100%;height:auto;display:block}
+.maplabel{text-align:center;font-family:var(--serif);font-style:italic;color:var(--ink-faint);font-size:.95rem;margin:6px 0 4px}
+
+/* ---------- Branch legend / nav ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+.legend button{
+  cursor:pointer;font-family:var(--sans);font-weight:500;font-size:.82rem;
+  background:var(--panel);color:var(--ink-soft);border:1px solid var(--line);
+  border-radius:999px;padding:9px 16px;display:flex;align-items:center;gap:9px;
+  transition:.18s;
+}
+.legend button:hover{color:var(--ink);transform:translateY(-1px)}
+.legend button.active{background:var(--panel-2);color:var(--ink)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.03)}
+
+/* ---------- Branch blocks ---------- */
+.branch{margin:42px 0;scroll-margin-top:24px}
+.branch-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:6px}
+.branch-badge{
+  font-family:var(--serif);font-weight:700;font-size:1.5rem;
+  width:54px;height:54px;flex:none;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;color:#0b0b0e;
+}
+.branch-head h3{font-family:var(--serif);font-weight:600;font-size:1.75rem;line-height:1.08;letter-spacing:-.01em}
+.branch-head .tag{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:3px}
+.branch-narr{
+  font-family:var(--serif);font-style:italic;font-size:1.12rem;color:var(--ink-soft);
+  margin:6px 0 20px;padding:16px 20px;border-radius:12px;
+  background:var(--panel);border-left:3px solid var(--line);
+}
+
+/* ---------- Concept cards ---------- */
+.cards{display:grid;gap:14px}
+.card{
+  background:linear-gradient(180deg,var(--panel),var(--bg-soft));
+  border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.2s;
+}
+.card:hover{border-color:#3a3a47}
+.card-top{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;user-select:none}
+.card-idx{
+  font-family:var(--serif);font-weight:700;font-size:1.05rem;
+  width:34px;height:34px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  color:#0b0b0e;
+}
+.card-term{font-family:var(--serif);font-weight:600;font-size:1.34rem;line-height:1.1;flex:1}
+.card-toggle{color:var(--ink-faint);font-size:1.4rem;transition:.25s;flex:none;line-height:1}
+.card.open .card-toggle{transform:rotate(45deg)}
+.card-body{
+  max-height:0;overflow:hidden;transition:max-height .4s ease;
+  border-top:1px solid transparent;
+}
+.card.open .card-body{max-height:2200px;border-top-color:var(--line)}
+.card-inner{padding:18px 20px 22px}
+.field-row{margin-bottom:15px}
+.field-row:last-child{margin-bottom:0}
+.flabel{
+  font-family:var(--sans);font-weight:600;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:5px;display:inline-block;
+}
+.fdef .flabel{color:var(--gold)}
+.fexp .flabel{color:var(--ink-faint)}
+.fex .flabel{color:var(--b5)}
+.field-row p{font-size:.95rem;color:var(--ink-soft)}
+.field-row.fdef p{color:var(--ink);font-size:1rem}
+.exam-box{
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:15px 17px;margin-top:8px;
+  position:relative;
+}
+.exam-box .flabel{color:var(--b4)}
+.exam-q{font-style:italic;font-family:var(--serif);font-size:1.08rem;color:var(--ink);margin-bottom:12px}
+.exam-a{font-size:.93rem;color:var(--ink-soft)}
+.exam-a b{color:var(--gold-soft);font-weight:600}
+.ans-tag{
+  font-family:var(--sans);font-weight:600;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--b7);display:block;margin:10px 0 5px;
+}
+
+/* ---------- Mistakes ---------- */
+.mistake{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:14px;
+  background:var(--panel);
+}
+.mistake .mhead{
+  grid-column:1/-1;padding:14px 18px;font-family:var(--serif);font-weight:600;font-size:1.2rem;
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;
+}
+.mistake .mhead .x{
+  width:26px;height:26px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:rgba(208,137,176,.16);color:var(--b6);font-weight:700;font-size:1rem;
+}
+.mcol{padding:16px 18px}
+.mcol.why{border-right:1px solid var(--line);background:rgba(208,137,176,.04)}
+.mcol .clab{font-family:var(--sans);font-weight:600;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px;display:block}
+.mcol.why .clab{color:var(--b6)}
+.mcol.fix .clab{color:var(--b2)}
+.mcol p{font-size:.92rem;color:var(--ink-soft)}
+@media(max-width:680px){.mistake{grid-template-columns:1fr}.mcol.why{border-right:none;border-bottom:1px solid var(--line)}}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{margin:0 0 26px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel)}
+.tbl-cap{padding:13px 18px;font-family:var(--serif);font-weight:600;font-size:1.18rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
+.tbl-cap .tdot{width:10px;height:10px;border-radius:50%;flex:none}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{
+  text-align:left;font-family:var(--sans);font-weight:600;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-soft);vertical-align:top;
+}
+td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink-soft);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink);font-weight:600}
+.tscroll{overflow-x:auto}
+
+/* ---------- Checklist ---------- */
+.checkgroup{margin-bottom:22px}
+.checkgroup h4{
+  font-family:var(--serif);font-weight:600;font-size:1.32rem;margin-bottom:12px;
+  display:flex;align-items:center;gap:11px;
+}
+.checkgroup h4 .cdot{width:12px;height:12px;border-radius:50%;flex:none}
+.check{
+  display:flex;align-items:flex-start;gap:13px;padding:11px 16px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:8px;background:var(--panel);cursor:pointer;transition:.16s;
+}
+.check:hover{border-color:#3a3a47}
+.check .box{
+  width:21px;height:21px;flex:none;border:1.5px solid var(--ink-faint);border-radius:6px;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#0b0b0e;transition:.16s;
+}
+.check.done .box{background:var(--gold);border-color:var(--gold)}
+.check.done .ctext{color:var(--ink-faint);text-decoration:line-through}
+.ctext{font-size:.94rem;color:var(--ink-soft)}
+.progress{
+  height:8px;background:var(--panel);border-radius:99px;overflow:hidden;margin:6px 0 26px;border:1px solid var(--line);
+}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:.4s}
+.progress-label{font-size:.82rem;color:var(--ink-faint);margin-bottom:6px;letter-spacing:.04em}
+
+/* footer */
+footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:.82rem;text-align:center}
+
+.hidden{display:none !important}
+::selection{background:rgba(212,175,55,.25)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">History &amp; Methods of Psychology · Study Platform</div>
+    <h1 class="title">Science: <em>Why</em>, and <em>How</em>?</h1>
+    <p class="subtitle">One connected story of how scientific knowledge is built, justified, and distinguished from common sense — from the demarcation of science to the never-ending empirical cycle.</p>
+    <p class="sourceline">After Bem &amp; Looren de Jong (2013), <em>Theoretical Issues in Psychology</em>, Chapter 1. Notes &amp; exam preparation prepared in the voice of the course examiner.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ SECTION 0 — BIG PICTURE ============ -->
+<section id="bigpicture">
+  <div class="sec-num">0 · 0A — The Big Picture</div>
+  <h2 class="sec-title">How everything connects</h2>
+  <div class="rule"></div>
+  <p class="sec-lead">Read this map first. Every concept in this chapter is a tributary feeding one river: the question of what scientific knowledge <em>is</em> and how it earns the right to be trusted. Hold that river in mind and the isolated terms stop being a list and become an argument.</p>
+
+  <div class="bp-grid">
+    <div class="bp-card q">
+      <h3>Central Question</h3>
+      <p>What is scientific knowledge, how can a knowledge claim be <em>justified</em>, and what — if anything — separates science from common sense and pseudo-science?</p>
+    </div>
+    <div class="bp-card why">
+      <h3>Why It Matters</h3>
+      <p>Modern societies grant science extraordinary authority, yet philosophers cannot draw an airtight line around it. How we answer the question decides whether psychology counts as a science, and how much we should trust its claims.</p>
+    </div>
+    <div class="bp-card field">
+      <h3>Connection To The Field</h3>
+      <p>This chapter is the foundation for everything that follows: realism vs. relativism (Ch.4), the social study of science (Ch.5), reduction (Ch.2.6), and the status of psychological models of mind (Ch.7–10).</p>
+    </div>
+  </div>
+
+  <div class="mapwrap">
+    <svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map of the chapter">
+      <defs>
+        <radialGradient id="core" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#1f1f29"/><stop offset="100%" stop-color="#12121a"/>
+        </radialGradient>
+        <style>
+          .bl{stroke-width:2.4;fill:none;opacity:.55}
+          .node{rx:11;ry:11}
+          .nt{font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;fill:#0b0b0e}
+          .ntw{font-family:'DM Sans',sans-serif;font-weight:500;font-size:11px;fill:#b9b3a6}
+          .cap{font-family:'Cormorant Garamond',serif;font-style:italic;fill:#ece8df}
+        </style>
+      </defs>
+
+      <!-- connectors -->
+      <path class="bl" style="stroke:#d4af37" d="M500,320 C380,250 300,180 210,140"/>
+      <path class="bl" style="stroke:#5cb8a8" d="M500,320 C420,210 470,150 500,108"/>
+      <path class="bl" style="stroke:#e0915c" d="M500,320 C620,250 700,185 790,142"/>
+      <path class="bl" style="stroke:#8497d9" d="M500,320 C700,330 800,330 880,330"/>
+      <path class="bl" style="stroke:#9cc176" d="M500,320 C620,400 700,460 790,500"/>
+      <path class="bl" style="stroke:#d089b0" d="M500,320 C420,430 470,500 500,548"/>
+      <path class="bl" style="stroke:#b497d6" d="M500,320 C380,400 300,460 210,505"/>
+
+      <!-- core -->
+      <circle cx="500" cy="320" r="92" fill="url(#core)" stroke="#d4af37" stroke-opacity=".5"/>
+      <text class="cap" x="500" y="306" text-anchor="middle" font-size="20">The nature of</text>
+      <text class="cap" x="500" y="332" text-anchor="middle" font-size="22" fill="#e6cf8a">scientific</text>
+      <text class="cap" x="500" y="356" text-anchor="middle" font-size="22" fill="#e6cf8a">knowledge</text>
+
+      <!-- B1 top-left -->
+      <g><rect class="node" x="70" y="112" width="172" height="56" fill="#d4af37"/>
+        <text class="nt" x="156" y="135" text-anchor="middle">1 · Why Science?</text>
+        <text class="ntw" x="156" y="153" text-anchor="middle" fill="#0b0b0e">Demarcation · reduction</text></g>
+      <!-- B2 top -->
+      <g><rect class="node" x="408" y="56" width="184" height="56" fill="#5cb8a8"/>
+        <text class="nt" x="500" y="79" text-anchor="middle">2 · Theories of Knowledge</text>
+        <text class="ntw" x="500" y="97" text-anchor="middle" fill="#0b0b0e">Realism · Idealism · Pragmatism</text></g>
+      <!-- B3 top-right -->
+      <g><rect class="node" x="758" y="112" width="184" height="56" fill="#e0915c"/>
+        <text class="nt" x="850" y="135" text-anchor="middle">3 · Science vs Common Sense</text>
+        <text class="ntw" x="850" y="153" text-anchor="middle" fill="#0b0b0e">Two images · 6 traits</text></g>
+      <!-- B4 right -->
+      <g><rect class="node" x="800" y="302" width="170" height="56" fill="#8497d9"/>
+        <text class="nt" x="885" y="325" text-anchor="middle">4 · Reasoning</text>
+        <text class="ntw" x="885" y="343" text-anchor="middle" fill="#0b0b0e">Deduce · Induce · Abduce</text></g>
+      <!-- B5 bottom-right -->
+      <g><rect class="node" x="758" y="476" width="184" height="56" fill="#9cc176"/>
+        <text class="nt" x="850" y="499" text-anchor="middle">5 · Laws · Theories · Models</text>
+        <text class="ntw" x="850" y="517" text-anchor="middle" fill="#0b0b0e">Observation · theory-laden</text></g>
+      <!-- B6 bottom -->
+      <g><rect class="node" x="408" y="528" width="184" height="56" fill="#d089b0"/>
+        <text class="nt" x="500" y="551" text-anchor="middle">6 · Causation</text>
+        <text class="ntw" x="500" y="569" text-anchor="middle" fill="#0b0b0e">Hume · INUS · intervention</text></g>
+      <!-- B7 bottom-left -->
+      <g><rect class="node" x="70" y="478" width="184" height="56" fill="#b497d6"/>
+        <text class="nt" x="162" y="501" text-anchor="middle">7 · The Empirical Cycle</text>
+        <text class="ntw" x="162" y="519" text-anchor="middle" fill="#0b0b0e">where it all connects</text></g>
+    </svg>
+  </div>
+  <p class="maplabel">Seven branches radiate from one centre. Branch 7 (violet) is the synthesis — it draws branches 4, 5 and 6 back into a single working loop.</p>
+
+  <div style="margin-top:26px">
+    <div class="flabel" style="color:var(--gold);font-size:.7rem">Structured outline — the argument as a whole</div>
+    <div class="branch-narr" style="font-style:normal;font-family:var(--sans);font-size:.96rem;color:var(--ink-soft);border-left-color:var(--gold)">
+      The chapter opens by asking <b style="color:var(--ink)">why science deserves its authority</b> and whether it can be demarcated from non-science <span style="color:var(--b1)">(Branch&nbsp;1)</span>. Answering that requires a theory of knowledge itself, so we weigh <b style="color:var(--ink)">realism, idealism/relativism and the authors' own pragmatism</b> <span style="color:var(--b2)">(Branch&nbsp;2)</span>. With a position fixed, we ask how scientific knowing differs from everyday knowing — Sellars' <b style="color:var(--ink)">two images</b> and the six characteristics of method <span style="color:var(--b3)">(Branch&nbsp;3)</span>. Method runs on inference, so we examine the three <b style="color:var(--ink)">forms of argument</b> and the problem of induction <span style="color:var(--b4)">(Branch&nbsp;4)</span>. Those arguments operate on <b style="color:var(--ink)">laws, theories, models and observations</b>, none of which are theory-free <span style="color:var(--b5)">(Branch&nbsp;5)</span>. The deepest explanatory target is <b style="color:var(--ink)">causation</b>, notoriously hard to define <span style="color:var(--b6)">(Branch&nbsp;6)</span>. Finally, the <b style="color:var(--ink)">empirical cycle</b> shows all of this in motion — observation, induction, deduction, testing, evaluation — never finished, always revisable <span style="color:var(--b7)">(Branch&nbsp;7)</span>.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 1 — HIGH-YIELD CONCEPTS ============ -->
+<section id="concepts">
+  <div class="sec-num">1 — High-Yield Exam Concepts</div>
+  <h2 class="sec-title">The 45 concepts, told as a story</h2>
+  <div class="rule"></div>
+  <p class="sec-lead">Each concept sits under its branch and is connected to its neighbours by the narrative beneath the branch title. Click any card to open its definition, explanation, worked example, and a model exam answer. Use the filter to isolate one branch at a time.</p>
+
+  <div class="legend" id="legend"></div>
+  <div id="branches"></div>
+</section>
+
+<!-- ============ SECTION 2 — COMMON MISTAKES ============ -->
+<section id="mistakes">
+  <div class="sec-num">2 — Common Student Mistakes</div>
+  <h2 class="sec-title">Where marks are lost</h2>
+  <div class="rule"></div>
+  <p class="sec-lead">These are the confusions that recur every year. For each: why the error is tempting, and the correct understanding the examiner expects.</p>
+  <div id="mistakes-list"></div>
+</section>
+
+<!-- ============ QUICK REFERENCE TABLES ============ -->
+<section id="tables">
+  <div class="sec-num">Quick Reference</div>
+  <h2 class="sec-title">Tables for the night before</h2>
+  <div class="rule"></div>
+  <div id="tables-zone"></div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section id="checklist">
+  <div class="sec-num">Final Exam Preparation</div>
+  <h2 class="sec-title">Mastery checklist</h2>
+  <div class="rule"></div>
+  <p class="sec-lead">If you can confidently explain every line below to a peer — in your own words, with an example — you are ready. Tap to tick.</p>
+  <div class="progress-label" id="prog-label">0 of 0 mastered</div>
+  <div class="progress"><span id="prog-bar"></span></div>
+  <div id="checklist-zone"></div>
+</section>
+
+<footer>
+  <div>Self-contained study platform · History &amp; Methods of Psychology · based on Bem &amp; Looren de Jong (2013), Ch. 1.</div>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+const BRANCHES = [
+  {n:1,key:'b1',tag:'Why Science?',title:'Demarcation, Reduction & the Place of Science',
+   narr:`We begin where the chapter begins: with the puzzle that society trusts science almost unconditionally, yet no one can draw an airtight line around it — the <b>demarcation problem</b>. What science <i>does</i> well is <b>unify and reduce</b>, explaining many phenomena through few underlying causes; this same power invites the worry that everything is "nothing but" atoms. Science also carries a cultural identity of <b>criticism and open-mindedness</b>, which is exactly why the <b>relativist/sociological challenge</b> stings: if theory-choice is just "mob psychology", science loses its special claim. To adjudicate, we need the discipline that evaluates knowledge claims — <b>epistemology</b> — which carries us into Branch 2.`},
+  {n:2,key:'b2',tag:'Theories of Knowledge',title:'Realism, Idealism/Relativism & Pragmatism',
+   narr:`If knowledge is <b>justified true belief</b>, the live question is what justifies it. <b>Realism</b> grounds truth in correspondence to the world; <b>idealism</b> grounds it in coherence within the mind; <b>relativism</b> and <b>social constructionism</b> push idealism toward "every group its own truth". But pure realism founders on the <b>objectivity dilemma</b> — there is no God's-eye view to compare theory with world. Even <b>convergent realism</b>, leaning on empirical success, is undercut by successful-yet-false theories. The authors' escape is <b>pragmatism</b>: knowledge as functional interaction with the world. This middle position then reframes the whole science-vs-common-sense question of Branch 3.`},
+  {n:3,key:'b3',tag:'Science vs Common Sense',title:'The Two Images & the Characteristics of Method',
+   narr:`Pragmatism treats science as a regimented outgrowth of practice, so the science/common-sense relation is a <b>continuum, not a border war</b>. Sellars sharpens this with the <b>manifest vs scientific image</b>, reconciled in <b>stereoscopic vision</b>. Hence Nagel's dictum: science is <b>organised common sense</b> — only more <b>systematic</b>, more committed to <b>reduction</b>, more <b>objective/intersubjective</b>, <b>clear and revisable</b>, and more dependent on disciplined <b>classification</b> and rigorous <b>testability</b>. These six characteristics tell us <i>what</i> method aims at; Branch 4 tells us the inferential machinery that delivers it.`},
+  {n:4,key:'b4',tag:'Forms of Reasoning',title:'Deduction, Induction & Abduction',
+   narr:`Method runs on argument. <b>Deduction</b> guarantees its conclusion but adds no new knowledge, and here <b>validity must not be confused with soundness</b> — the <b>syllogism</b> shows a valid argument can rest on a false premise. <b>Induction</b> generates new empirical knowledge but never certainty, exposing the <b>problem of induction</b> (Hume) and the absurd <b>raven paradox</b>. <b>Abduction</b> — inference to the best explanation — is how hypotheses are actually born. Whether the <i>birth</i> of theories is rule-governed splits the <b>context of discovery from the context of justification</b>, and naturalising that boundary gives us <b>naturalistic epistemology</b>. These inferences operate on the materials of Branch 5.`},
+  {n:5,key:'b5',tag:'Laws · Theories · Models',title:'Observation, Theory-Ladenness & the Building Blocks',
+   narr:`What does reasoning work on? Not "pure" facts: <b>Bacon's bee-like fact-gathering</b> is a myth, because science must conjecture <b>unobservables</b>, and all observation is <b>theory-laden</b> and <b>underdetermined by data</b>. Out of this we build <b>theories</b> (De Groot's definition), <b>laws</b> as empirical generalisations, and the crucial split between <b>real laws and accidental generalisations</b> (the counterfactual test), which in turn distinguishes <b>empirical from theoretical laws</b>. Where full theories are scarce — as in psychology — we lean on <b>models</b> and on <b>operationalisation</b> to make abstract constructs testable. The deepest thing laws try to capture is causation: Branch 6.`},
+  {n:6,key:'b6',tag:'Causation',title:'From Constant Conjunction to Intervention',
+   narr:`Causation is philosophy's "notorious problem". <b>Hume's regularity view</b> reduces it to constant conjunction felt as necessity; the <b>INUS condition</b> refines this, sharpening the difference between <b>necessary and sufficient conditions</b>. The examiner's favourite trap — <b>causes vs correlations</b> and the common-cause structure — leads into <b>multiple, circular and context-dependent causation</b>. <b>Nagel's four conditions</b> (with <b>ceteris paribus</b> rescue clauses) try to define a causal law, while <b>Woodward's interventionism</b> ties cause to what a manipulation would do. Causation is what the empirical cycle ultimately chases — and that cycle is Branch 7.`},
+  {n:7,key:'b7',tag:'The Empirical Cycle',title:'Where It All Connects',
+   narr:`The chapter closes by putting every previous branch into one loop. De Groot's <b>empirical cycle</b> — observation, induction/abduction, deduction, testing, evaluation — shows induction and deduction as equally indispensable, observation as theory-laden, prediction as the flip side of explanation, and discovery and justification as both in play. It is never-ending and never definitive: bad ideas fade, theories are amended, the loop restarts. This is the practical embodiment of the pragmatic, revisable, organised-common-sense picture built across Branches 1–6.`}
+];
+
+const CONCEPTS = [
+/* ---------- BRANCH 1 ---------- */
+{b:1,t:'Demarcation problem',
+ def:`The unsolved problem of finding a sharp, principled criterion that separates genuine science from non-science and pseudo-science.`,
+ exp:`Although science is trusted almost unconditionally, philosophers have not managed an airtight separation. The chapter notes this is "strangely enough" still open despite science's omnipresence — and that some thinkers deny any difference in principle at all.`,
+ ex:`Calling a claim "pseudo-science" (astrology, "slow schizophrenia") is a demarcation judgement — yet stating the exact rule that makes it pseudo rather than merely wrong is what nobody has fully achieved.`,
+ q:`"Explain the demarcation problem and why it is difficult to solve."`,
+ a:`The demarcation problem is the search for a principled criterion distinguishing science from non-/pseudo-science. It is difficult because no single feature (testability, prediction, method) cleanly includes all of accepted science while excluding all pretenders, and because some philosophers reject the idea of any difference <b>in principle</b>, treating theory acceptance as a social rather than rational matter. The authors' own move is to dissolve the sharp line: science differs from common sense by <b>degree</b>, not principle.`},
+{b:1,t:'Unification & reduction',
+ def:`The capacity of science to explain many disconnected phenomena as effects of a few underlying causal structures, and to reduce everyday phenomena to something more basic.`,
+ exp:`This is "a major triumph of science" — Mendeleyev's table unifies countless reactions; atoms explain the table. But reduction has the "disturbing consequence" that everyday things are "really nothing but" atoms, or thoughts "nothing but" physiological mechanisms.`,
+ ex:`Water, steam and ice reduced to one chemical substance under different conditions; psychoanalysis (controversially) unifying neurotic behaviour under underlying traumas.`,
+ q:`"Why is reduction described as both a triumph and a source of unease in science?"`,
+ a:`Reduction is a triumph because it lets science <b>unify and systematise</b> — fitting disparate phenomena into one comprehensive framework that explains, predicts and manipulates them. The unease is that it appears to <b>eliminate</b> the interesting surface features: if consciousness is "nothing but" physiological mechanism, real people seem reduced to "drab machines". The authors flag reduction as the <b>most distinguishing feature</b> of science (more than common sense, it seeks the hidden springs behind phenomena).`},
+{b:1,t:'Criticism & open-mindedness',
+ def:`The historical association of science with a critical attitude, rejection of dogma and authority, and (per Popper) Western liberal democracy.`,
+ exp:`The rise of empirical critical inquiry has repeatedly coincided with demands for freedom of thought (e.g. 17th-century English New Learning). Yet others see science as a tool of oppression — Marxists/feminists charging it with caging human concerns in a "methodological straitjacket".`,
+ ex:`Popper links open criticism to the open society; critics like Marcuse and Feyerabend (postmodernism) reject universal criteria for rationality.`,
+ q:`"Outline the competing cultural images of science as liberating vs oppressive."`,
+ a:`On the <b>liberating</b> view (Popper), science embodies rejection of dogma, criticism of authority, and the conviction that an individual can find truth by thinking for themselves — historically tied to freedom of speech and democracy. On the <b>oppressive</b> view, science (especially in psychology and the human sciences) is charged by Marxists, feminists and postmodernists with imposing a methodological straitjacket, legitimating the establishment, and rejecting universal rationality. The debate is best settled, the authors argue, against a principled <b>epistemology</b>.`},
+{b:1,t:'The relativist / sociological challenge',
+ def:`The position that science is not specially objective: theory acceptance is governed by power, propaganda or "mob psychology" and is the proper subject of sociology.`,
+ exp:`These social and anarchistic approaches tend toward <b>relativism</b> — "one theory is as good as the next" and preferences are due to arbitrary, irrational factors. The authors set out to <i>reject</i> this while still granting science is shaped by social and pragmatic influences.`,
+ ex:`Studying scientists "the same way as one might study primitive tribes or groups like Hell's Angels" — acceptance driven by group psychology, not objective criteria.`,
+ q:`"What is the relativist challenge to science, and how do the authors respond?"`,
+ a:`The challenge holds that science's claimed objectivity is "self-congratulation", that truth is decided by power and propaganda, and that theory choice should be explained sociologically like any other group behaviour — collapsing into relativism where "anything goes". The authors <b>reject</b> the arbitrariness conclusion: scientific practice is not arbitrary and has a legitimate claim to truth corresponding to reality, <b>while conceding</b> that it is subject to social, pragmatic and sometimes irrational influences. Truth is not separate from human concerns — the seed of their pragmatism.`},
+{b:1,t:'Epistemology',
+ def:`The branch of philosophy that evaluates the claims of knowledge — what knowledge is and how knowledge claims can be justified.`,
+ exp:`The whole chapter is an exercise in epistemology. Debates about science's place "may be elucidated against the background of a principled account of the nature and limitations of knowledge".`,
+ ex:`Asking whether personality traits "really exist", or whether a theory is true, are epistemological questions — and we can only answer them in the form of a statement.`,
+ q:`"Define epistemology and explain its role in the philosophy of science."`,
+ a:`Epistemology is the philosophical study of knowledge: its nature, sources, limits and justification. In philosophy of science it provides the framework for assessing whether scientific claims are justified and how they relate to truth. The chapter uses epistemology to adjudicate between <b>realism, idealism and pragmatism</b>, and to ground the answer to whether science can be demarcated and how much objectivity it can claim.`},
+
+/* ---------- BRANCH 2 ---------- */
+{b:2,t:'Knowledge as justified true belief',
+ def:`The classical definition: knowledge is belief that is both true and justified.`,
+ exp:`This definition frames the central problem — how do we fixate belief, and what counts as justification? Two grounds are proposed: <b>idealism</b> (focusing on the knower) and <b>realism</b> (focusing on the known).`,
+ ex:`Believing "copper expands when heated" counts as knowledge only if it is true and you have justification (evidence, theory) for it — not mere lucky guessing.`,
+ q:`"State the classical definition of knowledge and identify the problem it raises."`,
+ a:`Knowledge is <b>justified true belief</b>. The problem it raises is twofold: how beliefs are fixated, and what constitutes justification. The chapter answers the justification question via two rival grounds — <b>realism</b>, which locates justification in the known object (correspondence to reality), and <b>idealism</b>, which locates it in the knowing subject (coherence of ideas) — before proposing pragmatism as a middle way.`},
+{b:2,t:'Realism (correspondence truth)',
+ def:`The view that knowledge corresponds to reality — the terms of our theories refer to real things in the world; truth is correspondence between theory and nature.`,
+ exp:`This is the largely implicit image most working scientists hold. Reality is imagined as elementary facts mirrored by observation statements, built up like a "blueprint" of the world (cf. early Wittgenstein's picture theory).`,
+ ex:`Treating "atoms" or "personality traits" as terms that genuinely pick out things existing independently of us.`,
+ q:`"What is scientific realism and what is its central unsolvable problem?"`,
+ a:`Scientific realism holds that theoretical terms refer to real things and that a theory is true when it <b>corresponds</b> to nature. Its central, "unsolvable" problem is that there is <b>no measure of agreement</b> between language and reality, because any such comparison would itself have to be stated in language (a theory). Hence "letting the world speak for itself" is an illusion — we can only ever answer "is X real?" with another statement.`},
+{b:2,t:'Idealism (coherence truth)',
+ def:`The view that the world as we know it is a creation of the mind; knowledge is a subjective product, and truth is coherence with the rest of our knowledge.`,
+ exp:`The classical alternative to realism. If theories are entirely "in the eye of the beholder", there is no rational way to choose between viewpoints — which is why idealists (Berkeley, Kant, Descartes) had to invoke God or a universal human nature to secure any correspondence.`,
+ ex:`Mathematics fits coherence truth: a proof is true when derived from axioms; you do not measure real triangles to check that angles sum to 180°.`,
+ q:`"Contrast the realist and idealist theories of truth."`,
+ a:`Realism uses a <b>correspondence</b> theory: a theory is true if it matches an external reality. Idealism uses a <b>coherence</b> theory: a theory is true if it is consistent with the rest of our knowledge. Idealism treats knowledge as a subjective (or social) construction not necessarily tied to an outside world; coherence is plausible for self-contained systems like mathematics but tends, when generalised, toward relativism.`},
+{b:2,t:'Relativism',
+ def:`The modern position emphasising the collective, socially-determined nature of ideas and the impossibility of universal, objective knowledge.`,
+ exp:`Where idealism is the classical term, relativism stresses that "every subject, group, historical period or class may have its own truth". It is the position the authors most want to neutralise without denying social influence.`,
+ ex:`Claiming that what counts as scientific truth is simply whatever a given research community happens to accept.`,
+ q:`"How does relativism differ from idealism, and why is it troubling for science?"`,
+ a:`Relativism is the more modern, socially-oriented cousin of idealism: it foregrounds the <b>collective and social determinants</b> of belief and denies universal, objective knowledge. It is troubling because, taken strictly, it implies "anything goes" — no theory is better than another except by arbitrary preference, removing any rational basis for scientific progress. The authors block this by relocating standards in <b>practice</b> (pragmatism) rather than in a God's-eye correspondence.`},
+{b:2,t:'Social constructionism',
+ def:`A position close to idealism/relativism holding that much of science is a human construction reflecting social interactions among researchers and society, more than a reflection of the world.`,
+ exp:`It treats scientific facts as products of negotiation within a collective. The chapter parks the full treatment for Chapters 4 (relativism/anti-realism) and 5 (social/psychological influences on theory choice).`,
+ ex:`Arguing that a diagnostic category exists because a professional community agreed to constitute it, not because it carves nature at a joint.`,
+ q:`"What does social constructionism claim about scientific knowledge?"`,
+ a:`Social constructionism claims scientific knowledge is largely a <b>social construction</b> — a reflection of interactions within a research collective and the wider society rather than a transparent reflection of an independent world. It sits near idealism and relativism (anti-realism). The authors acknowledge social and pragmatic influences on science but resist the conclusion that science is therefore <b>merely</b> a construction with no claim to truth.`},
+{b:2,t:'The objectivity dilemma (no God\u2019s-eye view)',
+ def:`The argument that purely objective knowledge is impossible: we cannot compare our theories directly with the world, because any comparison must itself be a theory.`,
+ exp:`Realism in the literal sense is impossible because it assumes a "God's eye point of view" (Putnam). As Rorty puts it, it presumes we represent "according to Nature's own conventions" rather than our own — there is no stepping outside theory.`,
+ ex:`To check whether your theory matches reality you must describe reality — but that description is another theory, so you never escape the circle.`,
+ q:`"Why do the authors conclude that 'objective' knowledge in the literal realist sense is impossible?"`,
+ a:`Because verifying correspondence between theory and world requires a comparison, and any comparison must be <b>stated in a theory/language</b>. There is no theory-independent vantage point — no "God's-eye view" (Putnam) — from which to confirm that we represent the world as it is in itself. We can only represent according to <b>our own</b> conventions, not Nature's. Literal epistemological realism is therefore impossible, which motivates the pragmatic middle position.`},
+{b:2,t:'Convergent realism',
+ def:`The view that the empirical success and convergence of theories toward a final account is indirect evidence that their theoretical terms (atoms, quarks) correspond to something real.`,
+ exp:`Sought especially in physics (Boyd). But the chapter immediately undercuts it: "theories that are patently wrong can be quite successful predictors" (Laudan), so success is no guarantee of truth-as-correspondence.`,
+ ex:`Taking the predictive success and extension of atomic theory as evidence that atoms are real.`,
+ q:`"Explain convergent realism and the objection to it."`,
+ a:`Convergent realism argues that if new findings keep fitting and extending existing theories — our world-image <b>converging</b> toward a final theory — then those theoretical terms probably correspond to real entities. The objection (Laudan) is that <b>empirical success does not entail truth</b>: historically, demonstrably false theories have been successful predictors. So success cannot guarantee correspondence — though, as pragmatism stresses, success still matters.`},
+{b:2,t:'Pragmatism / functional knowledge',
+ def:`The authors' intermediate position: knowledge is interactive — the product of actively exploring and acting on the world — neither passive mirroring nor mere subjective construction. Truth is success.`,
+ exp:`"The mind and the world jointly make up the mind and the world" (Putnam). Knowing is "coping with the world rather than mirroring it" (Rorty). Knowledge is a methodologically regulated form of human action (praxis): evaluative, value-laden, subject-relative but not arbitrary.`,
+ ex:`The meaning of theoretical terms derives from their practical use; manipulation in the lab is a determinant of the structure of knowledge.`,
+ q:`"Explain pragmatism and how it avoids the extremes of realism and idealism."`,
+ a:`Pragmatism (the functional view) treats knowledge as an <b>interaction</b> of subject and object — revealing reality by acting on it, "coping" rather than "mirroring". It avoids <b>realism's</b> impossible God's-eye correspondence and <b>idealism/relativism's</b> arbitrary subjectivism by making knowledge subject-relative yet disciplined by methodologically regulated praxis. Truth is tied to <b>success</b> in action, so standards are real without requiring a theory-independent comparison with the world.`},
+
+/* ---------- BRANCH 3 ---------- */
+{b:3,t:'Manifest vs scientific image (Sellars)',
+ def:`Sellars' distinction between the manifest image (the world of objects and persons of common sense) and the scientific image (the world of particles and forces posited by advanced science).`,
+ exp:`"Image" means the framework in which man views himself. The difference is not unscientific vs scientific, but between a conception limited to perceptible/introspectible correlations and one that postulates imperceptibles to explain them. The two often seem in conflict, each claiming to be the true account.`,
+ ex:`The common-sense table (solid, brown) vs the physicist's table (mostly empty space, fields); water vs H\u2082O; a person's feelings vs neurophysiological processes.`,
+ q:`"Explain Sellars' manifest and scientific images and the tension between them."`,
+ a:`The <b>manifest image</b> is the refined common-sense world of persons and perceptible objects; the <b>scientific image</b> is the postulated world of unobservable particles and forces invoked to explain correlations among perceptibles. They conflict because each claims to be the complete and true account of "man-in-the-world" — the scientific image tending to declare the common-sense table an illusion. Sellars seeks to reconcile them in <b>stereoscopic vision</b>.`},
+{b:3,t:'Stereoscopic vision (Sellars\u2019 fourth option)',
+ def:`Sellars' solution that both images are real and should be united in a single "stereoscopic" view, rather than one replacing the other.`,
+ exp:`The chapter lists four ways to confront the images: (1) identical — wrong; (2) manifest real, scientific a shorthand; (3) scientific real, manifest mere appearance; (4) <b>both real</b>, united in stereoscopic vision. Sellars also held a Utopian hope of integrating science with a community's goals.`,
+ ex:`Dennett's theory of consciousness, which tries to incorporate consciousness into a cognitive-neurophysiological framework rather than explaining it away.`,
+ q:`"What is stereoscopic vision and how does it resolve the clash of images?"`,
+ a:`Stereoscopic vision is Sellars' fourth option: instead of one image eliminating the other, <b>both are held as real</b> and fused into a single view. Science is not finished and may progress to re-create, in its own terms, the concepts of the manifest image. Dennett's account of consciousness exemplifies this integrative ambition. It supports the authors' broader thesis that science and common sense form a <b>continuum</b>, not a border war.`},
+{b:3,t:'Science as organised common sense',
+ def:`Nagel's dictum (adopted by the authors) that science is continuous with everyday knowledge — distinguished by being more systematic, general, methodical, open and explanatory, not by a difference in principle.`,
+ exp:`Historically there is "no sharp division between pre-scientific and scientific knowledge" — practical problems merged smoothly into chemistry, geometry, biochemistry. The relation is a <b>continuum</b>: scientific methods are a "restricted and regimented outgrowth of human praxis".`,
+ ex:`Measuring land merging into geometry; traditional healthcare into biochemistry.`,
+ q:`"Evaluate the claim that science is 'organised common sense'."`,
+ a:`The dictum (Nagel) captures that science grew continuously out of practical, common-sense problem-solving and differs by <b>degree</b> — greater systematicity, generality, methodical rigour, openness and explanatory depth — not by principle. It is "reasonable", but the authors add that something remains to be said about the <b>mode of organisation</b>: above all <b>reduction</b>, the drive to find the hidden springs behind phenomena, is what most distinguishes science.`},
+{b:3,t:'The six characteristics of scientific method',
+ def:`Nagel's/Sanders' list summarising scientific method: (1) Systematicity, (2) Well-defined methods, (3) Reduction, (4) Objectivity, (5) Clarity, (6) Revisability.`,
+ exp:`(1) theories apply across the board, coherent, no ad hoc exceptions; (2) methods specify legitimate subject matter (poltergeists excluded); (3) ignoring accidental aspects and reducing to underlying principles; (4) controllable, reliable, intersubjectively observable; (5) unambiguous, public statements; (6) always open and revisable, never definitive.`,
+ ex:`"Slow schizophrenia" — observable only by KGB-clinic psychiatrists and "nobody else" — fails the <b>objectivity</b> (replicability) criterion and is not a scientific concept.`,
+ q:`"List and briefly explain the characteristics that distinguish scientific method."`,
+ a:`<b>Systematicity</b> (coherent, hierarchical, no ad hoc exceptions); <b>well-defined methods</b> (fixing legitimate subject matter and facts); <b>reduction</b> (ignoring accidentals; explaining via underlying principles); <b>objectivity</b> (controllable, reliable, intersubjectively replicable); <b>clarity</b> (unambiguous, public statements); <b>revisability</b> (open, never definitive). These mark a difference of <b>degree</b> from common sense, with reduction the most distinctive.`},
+{b:3,t:'Classification & taxonomy',
+ def:`"Cutting nature at the joints" — the systematic ordering of phenomena into the right categories, essential to the organisation of scientific knowledge.`,
+ exp:`The suggestion that a term is "merely" descriptive and therefore arbitrary is "certainly wrong". Good taxonomy is a sine qua non of viable science.`,
+ ex:`Classifying whales as mammals rather than fish is "no trivial or linguistic matter" but an essential feature of the systematic nature of biology.`,
+ q:`"Why is classification not a 'merely descriptive' or arbitrary matter in science?"`,
+ a:`Because the systematic organisation of knowledge depends on cutting nature "at the joints" — categories carry explanatory and theoretical weight. Classifying whales as mammals reflects deep regularities (physiology, reproduction, evolution), not linguistic convenience; getting taxonomy right is a precondition for a viable science. So description is theory-laden and consequential, not arbitrary.`},
+{b:3,t:'Testability & determinacy of concepts',
+ def:`Science goes beyond common sense by refining fuzzy concepts into precise notions that allow rigorous testing and integration into a coherent theory.`,
+ exp:`Greater determinacy makes knowledge claims "more vulnerable" but also more testable and more easily fitted into a larger network. Common sense relies on unarticulated background assumptions and is content with inconsistencies; science is explicit about assumptions and the range of its concepts, building a homogeneous network.`,
+ ex:`Refining a vague everyday notion of "intelligence" into the operational, testable measure of an IQ score.`,
+ q:`"How does the testability of scientific concepts differ from common sense?"`,
+ a:`Science replaces common sense's broad, fuzzy concepts and unarticulated assumptions with <b>precise, explicit</b> notions and stated ranges of application. This greater <b>determinacy</b> makes claims more falsifiable/vulnerable but also more rigorously testable and easier to integrate into a coherent, consistent network — whereas common sense tolerates inconsistencies it never tests. Precision is the price and the power of scientific testability.`},
+
+/* ---------- BRANCH 4 ---------- */
+{b:4,t:'Deductive argument',
+ def:`A conclusive argument in which the premises logically "contain" the conclusion: if the premises are accepted, denying the conclusion produces a contradiction.`,
+ exp:`Soundness follows from the meaning of the relations and the arrangement of terms; it can be abstracted into a formal pattern (e.g. transitive relations). Deduction offers certainty but <b>no new knowledge</b> — the conclusion was already in the premises. Logicians study only the <b>form</b>, not the content.`,
+ ex:`Men are bigger than mice; mice are bigger than ants; therefore men are bigger than ants (pattern: x R\u209c y, y R\u209c z, ∴ x R\u209c z).`,
+ q:`"Define a deductive argument and explain its appeal and its limitation."`,
+ a:`A deductive argument is conclusive: the premises contain the conclusion, so accepting the premises while denying the conclusion is self-contradictory; if valid, true premises <b>cannot</b> yield a false conclusion. Its appeal is <b>absolute certainty</b> (the Euclidean/Cartesian ideal of deriving theorems from axioms). Its limitation is that it generates <b>no new empirical knowledge</b> — and, as Hull's failed deductive psychology showed, real scientific theories are fallible and cannot be forced into a closed deductive system.`},
+{b:4,t:'Validity vs soundness',
+ def:`Validity is a property of the argument's form (true premises could not give a false conclusion); soundness additionally requires the premises actually be true.`,
+ exp:`"Truth has something to do with the content of the inference; the soundness with the pattern or form." A conclusion is true only if the argument is valid AND the premises are true. A valid argument can still be false because a premise is false.`,
+ ex:`"All politicians are liars; all MPs are politicians; therefore all MPs are liars" — perfectly valid in form, but unsound because the first premise is false.`,
+ q:`"Distinguish validity from soundness using an example."`,
+ a:`<b>Validity</b> concerns form: an argument is valid if its structure guarantees that true premises yield a true conclusion. <b>Soundness</b> requires validity <b>plus</b> actually true premises. Example: "All politicians are liars; all MPs are politicians; ∴ all MPs are liars" is <b>valid</b> (the form is impeccable) yet <b>unsound</b> because the first premise is false. Hence a valid argument can still deliver a false conclusion — a classic exam trap.`},
+{b:4,t:'Syllogism',
+ def:`A well-known type of conclusive (deductive) argument with two premises and a conclusion linking categories.`,
+ exp:`Used in the text to demonstrate the validity/soundness split: a syllogism can be perfectly valid and yet doubtful or false if a premise is false.`,
+ ex:`"All humans are mortal; Socrates is human; therefore Socrates is mortal."`,
+ q:`"What does the syllogism example illustrate about deductive arguments?"`,
+ a:`It illustrates that a syllogism's <b>validity</b> (formal correctness) is independent of the <b>truth</b> of its premises. A syllogism such as the "all politicians are liars" example is valid in form but unsound, so its conclusion need not be true. The lesson: deductive certainty is conditional — it guarantees the conclusion <b>given</b> true premises, nothing more.`},
+{b:4,t:'Inductive argument',
+ def:`A non-conclusive argument that generalises from instances: what is true of a number of members of a class is taken as likely true of all. The conclusion is only supported, by degrees, never guaranteed.`,
+ exp:`Unlike deduction, the conclusion <b>goes beyond</b> the premises, so it yields new empirical knowledge but only probabilistically. Support increases with the amount of evidence relative to the scope of the conclusion; statistical arguments are a subclass.`,
+ ex:`"I know five psychologists and they are arrogant, therefore all psychologists are arrogant" — hasty from a poor sample; strength grows with 100 or 1,000 cases.`,
+ q:`"How do inductive arguments differ from deductive ones, and what determines their strength?"`,
+ a:`Inductive arguments are <b>non-conclusive</b>: the premises only <b>support</b> the conclusion, which goes beyond the evidence, so accepting the premises but doubting the conclusion is not self-contradictory. They yield genuinely <b>new</b> empirical knowledge (unlike deduction). Strength comes <b>by degrees</b>, depending on the amount of evidence relative to the breadth of the conclusion and the subject matter — which is why we ask after sample size and method.`},
+{b:4,t:'The problem of induction',
+ def:`Hume's sceptical point that inductive inference cannot be justified by reasoning: there is no logical guarantee that the future will resemble the past.`,
+ exp:`Any appeal to the "uniformity of nature" is itself inductive ("up to now nature behaved…"), so the justification is circular. Hume concludes we reach inductive conclusions by <b>habit</b> — a psychological, not logical, step. For Hume, only deduction (and maths) is truly "rational".`,
+ ex:`"That the sun will not rise tomorrow is no less intelligible… than that it will." We expect sunrise from habit, not proof.`,
+ q:`"State the problem of induction and Hume's conclusion."`,
+ a:`The problem of induction is that inductive inferences cannot be given a <b>logical</b> justification: there is no cogent argument from observed cases to a universal/future conclusion. Appealing to the uniformity of nature begs the question, since that principle is itself supported only inductively — a circle. Hume concludes that induction rests on <b>habit/custom</b>, a psychological step rather than a rational one; the suspicion that science is thereby "unfounded" is the problem of induction.`},
+{b:4,t:'The raven paradox',
+ def:`A classic demonstration that formal logic cannot underwrite inductive confirmation: confirming "all ravens are black" would be confirmed by observing non-black non-ravens.`,
+ exp:`"All ravens are black" is logically equivalent to "all non-black things are non-ravens". So a white sneaker (non-black, non-raven) would "confirm" that ravens are black — bizarre, yet "logically impeccable". The conclusion: logic does not work for induction the way it does for deduction.`,
+ ex:`Spotting a pair of white sneakers "corroborating the blackness of ravens".`,
+ q:`"Use the raven paradox to explain why induction cannot be logically justified."`,
+ a:`Because (∀x)(Rx→Bx) is logically equivalent to (∀x)(¬Bx→¬Rx), confirming "all ravens are black" should be equally confirmed by observing <b>any non-black non-raven</b> — e.g. white sneakers. This result is logically valid but absurd, showing that the formal logic of confirmation breaks down for induction. Induction therefore <b>cannot be justified deductively/logically</b>; it lacks the certainty of deduction.`},
+{b:4,t:'Abduction (inference to the best explanation)',
+ def:`Peirce's term for reasoning that derives an explanatory hypothesis from a set of facts: from "if S then R" and "R", infer that S is possibly the case.`,
+ exp:`Also called inference to the best explanation. It is <b>not</b> a logical certainty — only a (best) possibility, since alternative explanations may hold. It is how hypotheses are generated; Peirce sought a "logic of discovery" for testing them.`,
+ ex:`Coming home to an open fridge and concluding your negligent partner left it open — though a burst water pipe is the alternative for wet streets ("it may have rained").`,
+ q:`"What is abduction, and how does it differ from induction and deduction?"`,
+ a:`Abduction (Peirce) is <b>inference to the best explanation</b>: given that R is the case and that S would explain R, one infers that S possibly obtained. It differs from <b>deduction</b> (no certainty — it affirms a possible cause) and from <b>induction</b> (it produces an <b>explanatory hypothesis about causes</b> rather than a generalisation from instances). It yields new hypothetical knowledge but no logical certainty, since rival explanations remain possible.`},
+{b:4,t:'Context of discovery vs context of justification',
+ def:`The distinction between the historical/social/psychological circumstances in which a theory is discovered, and the normative criteria by which a finished theory is justified.`,
+ exp:`Traditional empiricists held that only the context of <b>justification</b> is the business of philosophy of science (guarding rationality); discovery, full of "romantic flashes of insight", is the domain of psychology. Opponents (Kuhn, Nickles) argue that ignoring discovery ignores most of what scientists actually do — and much that is relevant to rationality and conceptual change.`,
+ ex:`Newton guessing gravitation from a falling apple, or Archimedes in his bath — discovery; analysing whether the finished theory is well-supported — justification.`,
+ q:`"Explain the discovery/justification distinction and the debate around it."`,
+ a:`The <b>context of discovery</b> covers the historical, social and psychological circumstances of how a theory was invented; the <b>context of justification</b> covers the normative criteria for accepting a theory as true/justified (evidential support, logical strength, norms for good theories). Traditional empiricists confined philosophy of science to justification, treating discovery as non-rational and irrelevant. Kuhn and others (Nickles) reply that discovery and problem-solving are central to scientists' activity and epistemically important, blurring the boundary.`},
+{b:4,t:'Naturalistic epistemology',
+ def:`Quine's project of treating epistemology as part of natural science — it "simply falls into place as a chapter of psychology".`,
+ exp:`On this view, the sociology of science, psychology of science and psychology of cognition are legitimate parts of "naturalising epistemology" — an inquiry into the actual processes by which scientists arrive at their beliefs. It follows the takeover of epistemological territory by psychologists and sociologists.`,
+ ex:`Studying empirically how scientists actually form and revise beliefs, rather than only prescribing ideal norms from the armchair.`,
+ q:`"What is naturalistic epistemology and whose programme is it?"`,
+ a:`Naturalistic epistemology, initiated by <b>W.V.O. Quine</b>, treats the study of knowledge as <b>continuous with natural science</b> — for Quine, a chapter of psychology. Broadly construed, it admits the sociology and psychology of science/cognition as legitimate parts of understanding how scientific beliefs are actually formed. It reflects sociologists' and psychologists' "takeover" of territory philosophers once reserved for themselves, and frames the empirical line the book pursues.`},
+
+/* ---------- BRANCH 5 ---------- */
+{b:5,t:'Naive empiricism (Bacon\u2019s "pure observation")',
+ def:`The (rejected) idea that doing science is simply collecting facts carefully, "like a bee gathers honey", so that laws emerge automatically.`,
+ exp:`Bacon distrusted imagination ("idols") and bet everything on pure empirical facts. But this is "highly implausible": observation is not automatic — one always departs from <b>preconceived ideas</b>, and science needs imagination and an idea of what to look for.`,
+ ex:`Bacon's prescription to compile lists of data and let laws reveal themselves — which no real science has actually followed.`,
+ q:`"Why do the authors reject Bacon's view of science as pure fact-collecting?"`,
+ a:`Because observation is never theory-free or automatic. One cannot gather relevant data without <b>preconceived ideas</b> and some imagination about what to look for; "pure" observation is therefore impossible. Bacon's faith in fact-gathering while shunning imagination ("idols") misdescribes science, which requires bold conjecture (including about unobservables). This sets up the doctrine of <b>theory-ladenness</b>.`},
+{b:5,t:'Observation & unobservables',
+ def:`To formulate laws of nature, scientists must venture beyond observation to conjecture unobservable entities and relations (protons, gravitation, attitudes, motives, the cognitive map).`,
+ exp:`Strict empiricists distrusted unobservables, but since the 1950s–60s almost no one thinks science can be done without conjecturing them. Even a self-described empiricist (Van Fraassen) now only urges caution about a world "behind" the phenomena ("save the phenomena"), abandoning a firm observational foundation.`,
+ ex:`Personality traits, the cognitive map, energy — none directly observable, yet indispensable to theory.`,
+ q:`"Why must science go beyond observation, and how did empiricism respond?"`,
+ a:`To explain underlying structures and state laws, science must posit <b>unobservables</b> (protons, gravitation, motives) that cannot be directly inspected. Strict empiricism resisted this, but post-1950s criticism made conjecturing unobservables accepted as essential — cognitive science, for instance, would be impossible otherwise. Modern empiricists like Van Fraassen retreat to a <b>critical attitude</b> ("save the phenomena", be wary of metaphysics) rather than denying unobservables outright.`},
+{b:5,t:'Theory-ladenness of observation',
+ def:`The thesis that observation is always partly determined by one's theoretical assumptions; facts are not neutral, theory-free givens.`,
+ exp:`Replaces the idea of theory-neutral data "read off" from the world. "Facts are statements about events one holds to be true" — a fact is a belief, never independent of other notions. This is paired with <b>underdetermination</b>: several theories can fit the same data, or data may be insufficient.`,
+ ex:`What a trained Freudian "observes" in a patient is shaped by the theoretical framework already subscribed to — theory determines what counts as a phenomenon.`,
+ q:`"Explain theory-ladenness and its consequence for the relation between observation and theory."`,
+ a:`Theory-ladenness means observation is always shaped by prior theoretical assumptions; there are no purely neutral facts, since a "fact" is a statement held true within a web of beliefs. Its consequence is that the old demand to reduce every statement to observation statements is replaced by <b>underdetermination of theory by data</b> — several theories may fit the same evidence. Crucially, observation and theory differ in <b>degree</b>, not kind: observations are theory-laden, theories partly translatable into observations.`},
+{b:5,t:'Theory (De Groot\u2019s definition)',
+ def:`A system of logically interrelated, non-contradictory statements, ideas and concepts about an area of reality, formulated so that testable hypotheses can be derived from them.`,
+ exp:`Informally, a theory organises, predicts and explains observations, telling you how phenomena relate and what to expect under unknown conditions. It partly fixes the vocabulary in which observations are phrased (natural science uses a limited set of unambiguous terms).`,
+ ex:`A theory of the planets from which the position of a planet can be unambiguously derived gives you a <b>model</b> that explains their movement.`,
+ q:`"Give De Groot's definition of a theory and explain the role of derivability."`,
+ a:`De Groot: a theory is "a system of logically interrelated, specifically non-contradictory statements, ideas and concepts relating to an area of reality, formulated in such a way that <b>testable hypotheses can be derived</b> from them." Derivability is essential because a theory earns scientific status only if it yields predictions that can be confronted with data; predicting is, in effect, explaining. The vocabulary of the theory also constrains how observations are described.`},
+{b:5,t:'Law as empirical generalisation',
+ def:`A law can be defined as an empirical generalisation of the ideal form: for all x, at any time and place, if x is P then x is Q.`,
+ exp:`E.g. "frustration leads to aggression": all individuals, if frustrated (P), exhibit aggression (Q) — though exceptions and conditions must usually be specified. Laws are generalisations, but <b>not all generalisations are laws</b>.`,
+ ex:`"Copper expands when heated" expressed as (x)(Px → Qx).`,
+ q:`"Define a scientific law and note an important qualification."`,
+ a:`A law is an <b>empirical generalisation</b> of the form (∀x)(Px → Qx): for any x at any time/place, if x is P then x is Q. The key qualification is that <b>not all generalisations are laws</b> — genuine laws must hold of necessity and support counterfactuals, distinguishing them from accidental generalisations. Most real laws also require specification of exceptions and conditions (ceteris paribus).`},
+{b:5,t:'Real laws vs accidental generalisations',
+ def:`The distinction between genuine laws of nature (which hold necessarily and support counterfactuals) and accidental generalisations (true but not necessary).`,
+ exp:`"All copper expands when heated" is a law; "all the coins in my pocket are silver" is accidental. A law must hold even in circumstances that do not now obtain — it is <b>counterfactual-supporting</b>. A genuine theory also <b>exceeds the known evidence</b>, committing to what might happen under unobserved conditions (cf. Popper's refutability).`,
+ ex:`Heated copper on the moon would still expand; a copper coin in your pocket would not turn to silver.`,
+ q:`"How do we distinguish a real law from an accidental generalisation?"`,
+ a:`By the <b>counterfactual test</b> and necessity. A real law holds even in conditions that do not currently obtain — heated copper would expand <b>even on the moon</b> — so it is counterfactual-supporting. An accidental generalisation ("the coins in my pocket are silver") happens to be true but supports no such counterfactual. Real laws also exceed known evidence, committing to as-yet-unobserved cases, which links to Popper's refutability.`},
+{b:5,t:'Empirical vs theoretical laws',
+ def:`Empirical (experimental) laws contain only observables; theoretical laws involve unobservables. The difference is gradual, not absolute.`,
+ exp:`Reverting to unobservable parameters goes with larger theoretical networks. Theoretical laws are valued because they (1) enhance scope and anchoring beyond "trite facts", and (2) unify qualitatively different phenomena under one framework. Observables are theory-laden; unobservables are verified only indirectly — so the line is blurred.`,
+ ex:`Mendelian inheritance of eye/hair colour = empirical; invoking genes or chromosomes = theoretical. Newtonian mechanics unifies apples, planets and missiles.`,
+ q:`"Distinguish empirical and theoretical laws and explain why theoretical laws are valued."`,
+ a:`<b>Empirical laws</b> generalise over observables (e.g. Mendelian trait inheritance); <b>theoretical laws</b> invoke unobservables (genes, chromosomes). The difference is one of <b>degree</b>: observations are theory-laden and unobservables are verified indirectly. Theoretical laws are prized because they extend a theory's <b>scope and anchoring</b> beyond enumerating familiar facts and enable <b>unification</b> — bringing disparate phenomena under one conceptual umbrella (e.g. Newtonian mechanics).`},
+{b:5,t:'Models',
+ def:`A model is a "mini-theory": a more or less visualisable, partial, interpretive representation of a phenomenon that facilitates access to it; it mediates between laws and phenomena.`,
+ exp:`Models can explain even without a full theory. They are always <b>partial</b> (ignoring some aspects), can be applied directly to concrete phenomena (unlike laws), and may be visual, analogical or mathematical (Bailer-Jones). In psychology — where full theories are scarce — most explanations are models or low-level generalisations.`,
+ ex:`The atom as coloured balls; the heart as a four-chambered double pump; memory boxes-and-arrows; game theory modelling decision utility; connectionist networks showing "graceful degradation".`,
+ q:`"What is a model in science, and what role does it play between laws and phenomena?"`,
+ a:`A model is a <b>mini-theory</b> — an interpretive, partial, often visualisable representation of a phenomenon (Bailer-Jones). It <b>mediates</b> between abstract laws and concrete phenomena: applying a law (e.g. gravity to a high tide) requires a model that redescribes the phenomenon (water as mass attracted by the moon). Models can also provide understanding <b>without</b> a full theory, which is why psychology — short on Newton-style theories — relies heavily on models and computer simulations.`},
+{b:5,t:'Operationalisation',
+ def:`Defining a theoretical concept in terms of measurement operations, so that testable predictions can be derived from it.`,
+ exp:`One way to bridge theoretical terms and empirical phenomena. Choosing quantifiable behavioural indicators for psychological constructs is a central part of psychological experimentation; it appears in the deduction stage of the empirical cycle.`,
+ ex:`Defining intelligence as "the score on an intelligence test" (IQ).`,
+ q:`"Define operationalisation and explain its importance in psychology."`,
+ a:`Operationalisation defines a concept by the <b>measurement operations</b> used to detect it — e.g. intelligence as an IQ-test score. It is important because psychological constructs are unobservable and must be tied to quantifiable behavioural indicators to yield <b>testable predictions</b>. In the empirical cycle it belongs to the <b>deduction</b> stage, translating theoretical terms into empirically confrontable phenomena.`},
+
+/* ---------- BRANCH 6 ---------- */
+{b:6,t:'Hume\u2019s regularity view of causation',
+ def:`The view that causation is no more than constant conjunction: when one event is regularly preceded by another, we experience the first as the cause and the connection as necessary.`,
+ exp:`Hume argued the "necessity" is in our heads — psychological. We cannot know whether anything lies behind the experienced constant conjunction. (Psychologists confirm we automatically perceive one moving ball as "chasing" another.)`,
+ ex:`A billiard ball strikes another and the second moves; we experience the first as the cause.`,
+ q:`"Explain Hume's regularity view of causation."`,
+ a:`On Hume's regularity view, causation is reducible to <b>constant conjunction</b>: when event A is regularly followed by event B, we come to experience A as causing B and the link as necessary. But that felt <b>necessity is psychological</b> — projected by the mind — since we never observe anything beyond the regular succession itself. We cannot know whether any real necessary connection exists in the world.`},
+{b:6,t:'INUS condition',
+ def:`A sophisticated refinement of regularity: a cause is an Insufficient but Non-redundant part of an Unnecessary but Sufficient condition for an effect.`,
+ exp:`It captures that real causes are usually parts of larger sufficient clusters, none of which is uniquely necessary. Pairs with the definitions of necessary (effect won't occur without it) and sufficient (cause won't occur without the effect) conditions.`,
+ ex:`A short circuit causing a farm fire: not sufficient alone (needs dry hay, no rain), non-redundant (no fire without it, all else equal), not necessary (lightning could also have caused it).`,
+ q:`"Explain the INUS condition with an example."`,
+ a:`An INUS condition is an <b>I</b>nsufficient but <b>N</b>on-redundant part of an <b>U</b>nnecessary but <b>S</b>ufficient condition for an effect. Example: a short circuit causing a barn to burn. It is <b>insufficient</b> alone (it needs dry hay, absence of rain), but <b>non-redundant</b> within the cluster that did cause the fire (no fire without it, all else equal); the whole cluster is <b>sufficient</b> but <b>unnecessary</b> (lightning could have caused the fire instead). It refines Hume's regularity view to handle real causal complexity.`},
+{b:6,t:'Necessary vs sufficient conditions',
+ def:`A necessary condition is one without which the effect cannot occur; a sufficient condition is one whose presence guarantees the effect.`,
+ exp:`Most real causes are neither purely necessary nor purely sufficient. The chapter's examples make the contrast precise and feed directly into the INUS analysis and Nagel's conditions.`,
+ ex:`HIV is <b>necessary</b> for AIDS but not sufficient; being hit by a train is <b>sufficient</b> for death but not necessary; smoking causes lung cancer but is <b>neither</b> necessary nor sufficient.`,
+ q:`"Distinguish necessary and sufficient conditions using causal examples."`,
+ a:`A <b>necessary</b> condition must be present for the effect to occur (HIV is necessary for AIDS — no HIV, no AIDS — but not sufficient). A <b>sufficient</b> condition guarantees the effect (being hit by a train is sufficient for death, but not necessary, since other causes exist). Many causes, like smoking for lung cancer, are <b>neither</b> necessary nor sufficient — which is precisely why the INUS analysis and ceteris paribus/statistical laws are needed.`},
+{b:6,t:'Causes vs correlations (the common-cause trap)',
+ def:`The crucial distinction between genuine causation and accidental or spurious correlation, including cases where two correlated effects share a common underlying cause.`,
+ exp:`"What is most crucial is to distinguish causes from accidental correlations." Two variables may correlate because of a hidden common cause, not because one causes the other.`,
+ ex:`Lampposts correlate with colon cancer globally (both rise with wealth → red-meat consumption). Yellow fingers and lung cancer correlate, but smoking is the <b>common cause</b> — yellow fingers do not cause cancer.`,
+ q:`"Why is distinguishing causes from correlations essential, and what is a common-cause structure?"`,
+ a:`Because correlation does not entail causation: intervening on a mere correlate will not change the effect (removing lampposts will not prevent cancer). A <b>common-cause</b> structure is where two correlated variables are both effects of a third, underlying cause — e.g. smoking causes <b>both</b> yellow fingers and lung cancer, so the fingers do not cause the cancer. Recognising this prevents the classic inferential error and motivates techniques like regression and path analysis.`},
+{b:6,t:'Multiple, circular & context-dependent causation',
+ def:`Real biological and psychological systems involve many cooperating causes, feedback loops (circular causation), and a cause's identity that depends on the explanatory interest.`,
+ exp:`"Billiard-ball causality" is too simplistic for life and mind. Multiple causality is common; circular causation appears where perception causes movement and movement causes perception; backup/buffering systems keep effects constant when one cause fails. What counts as "the" cause depends on the "why" question asked.`,
+ ex:`Violent crime rising with temperature has many cooperating causes; depression can be attributed to genes, neurotransmitters, or maternal deprivation — "one man's cause is another man's background assumption".`,
+ q:`"Explain why simple 'billiard-ball' causality is inadequate for psychology and biology."`,
+ a:`Because these systems exhibit <b>multiple causality</b> (many factors cooperating subtly), <b>circular causation</b> (perception ↔ movement loops), and <b>buffering/backup</b> (effects persist when one cause fails). Moreover, what is singled out as "<b>the</b>" cause is <b>context-dependent</b>: for an assassinated politician, the cause may be extremism, lax security, or bullet biomechanics depending on the explanatory interest. So a single linear, billiard-ball model is simplistic; functional and mechanistic explanation (Ch.2) are needed.`},
+{b:6,t:'Nagel\u2019s four conditions for causal laws',
+ def:`Nagel's criteria for a causal law: (1) invariable relation (cause necessary and sufficient for effect); (2) spatial contiguity or an intermediate chain; (3) the cause precedes and is temporally close to the effect; (4) the relation is asymmetrical.`,
+ exp:`By these strict criteria, many laws of nature are <b>not</b> causal: "water is H\u2082O" is not causal; Boyle's law is not causal (P and V change together). Few psychological laws are necessary (frustration does not always cause aggression). Partial rescues: <b>ceteris paribus</b> laws and <b>statistical</b> laws.`,
+ ex:`Sunlight causes shadows but not vice versa (asymmetry); smoking → cancer holds only statistically, not invariably.`,
+ q:`"State Nagel's four conditions for a causal law and a difficulty they raise."`,
+ a:`Nagel requires: (1) an <b>invariable</b> relation, the cause being necessary and sufficient; (2) cause and effect in the same <b>spatial</b> domain or linked by an intermediate chain; (3) the cause <b>precedes</b> and is temporally close to the effect; (4) the relation is <b>asymmetrical</b> (sunlight causes shadows, not vice versa). The difficulty is that by these criteria many laws are non-causal (water = H₂O; Boyle's law), and almost no psychological law is strictly necessary — hence the need for <b>ceteris paribus</b> and <b>statistical</b> laws.`},
+{b:6,t:'Interventionism (Woodward)',
+ def:`Woodward's influential account: a cause is a point of intervention; causal claims refer to what would happen if a (possibly hypothetical) experiment or manipulation were performed.`,
+ exp:`Whatever matters about causal explanation can be understood via <b>experimental manipulation</b>. Evaluating counterfactuals becomes a matter of finding what happens when interference is omitted — verifying that a regularity is a real law, not an accidental generalisation. It ties human agency to causation, hand-in-glove with an analysis of experiments as intervention.`,
+ ex:`A causal claim is really about the outcome of a (perhaps hypothetical) experiment; claims that cannot be cast as such "probably just lack meaning".`,
+ q:`"Explain Woodward's interventionist account of causation."`,
+ a:`Interventionism (Woodward) defines a cause as a <b>point of intervention</b>: to say A causes B is to say that <b>manipulating</b> A (in an actual or hypothetical experiment) would change B. Evaluating counterfactuals becomes a matter of checking what happens when the intervention is omitted, which distinguishes <b>real causal laws</b> from accidental generalisations. The view ties causation to <b>human agency/experiment</b>, and holds that causal claims unphraseable as (hypothetical) experiments lack meaning.`},
+
+/* ---------- BRANCH 7 ---------- */
+{b:7,t:'The empirical cycle (De Groot)',
+ def:`De Groot's model of scientific practice as a never-ending loop: Observation → Induction (incl. abduction) → Deduction → Testing → Evaluation → (back to a revised hypothesis).`,
+ exp:`<b>Observation</b>: systematic, theory-laden perception, with tentative hypotheses. <b>Induction/abduction</b>: phrasing an explicit, testable hypothesis. <b>Deduction</b>: deriving predictions (often via operationalisation). <b>Testing</b>: confronting predictions with <b>new</b> data. <b>Evaluation</b>: feedback to the theory — reject, expand, qualify, or amend it; ad hoc rescues, serendipity and subjective decisions all appear here. Then the cycle restarts.`,
+ ex:`Frustration→aggression: observed, hypothesised, predictions derived, tested on a new population, theory amended ("only in certain circumstances"), new hypotheses spawned.`,
+ q:`"Describe the empirical cycle and explain how it integrates induction and deduction, discovery and justification."`,
+ a:`The empirical cycle (De Groot) runs <b>observation → induction/abduction → deduction → testing → evaluation</b>, then loops back with a revised theory. It integrates the chapter's threads: <b>induction/abduction</b> generates hypotheses (new but uncertain knowledge), <b>deduction</b> derives testable predictions (often via operationalisation), and testing confronts them with <b>new</b> data. Observation is theory-laden; explanation equals successful prediction. Evaluation involves subjective decisions yet is cast in objectively testable form, so the <b>context of discovery</b> (serendipity, hypothesis generation) and the <b>context of justification</b> are both in play. The loop is never-ending and never definitive — bad ideas fade, theories are amended — embodying the pragmatic, revisable picture of science.`}
+];
+
+const MISTAKES = [
+ {m:'Confusing validity with truth (and validity with soundness)',
+  why:`Students hear "valid" and assume the conclusion must be true. The form of a deductive argument can be flawless while a premise is false.`,
+  fix:`<b>Validity</b> = form only (true premises could not give a false conclusion). <b>Soundness</b> = valid <b>and</b> all premises true. "All politicians are liars… ∴ all MPs are liars" is valid but unsound. A true conclusion needs both conditions.`},
+ {m:'Treating induction and deduction as equally certain',
+  why:`Both are "logical arguments", so students assume both deliver certainty.`,
+  fix:`<b>Deduction</b> is conclusive (certain) but adds <b>no new knowledge</b> — the conclusion is already in the premises. <b>Induction</b> is non-conclusive: it yields <b>new</b> empirical knowledge but only by degrees of probability, never certainty. The conclusion always exceeds the evidence.`},
+ {m:'Confusing abduction with induction',
+  why:`Both are non-conclusive and "go beyond" the data, so they blur together.`,
+  fix:`<b>Induction</b> generalises from instances ("many swans are white → all swans are white"). <b>Abduction</b> infers the <b>best explanation/cause</b> ("streets are wet → it probably rained"). Abduction is about explanatory hypotheses; induction is about generalisations.`},
+ {m:'Reading realism as "science is true" and idealism as "science is false"',
+  why:`Students map the debate onto a simple pro-/anti-science axis.`,
+  fix:`They are theories of <b>what truth is</b>: realism = correspondence to the world; idealism = coherence within knowledge. The authors reject <b>literal</b> realism (no God's-eye view) without becoming anti-science — they adopt <b>pragmatism</b> (truth as success in coping).`},
+ {m:'Equating pragmatism with relativism / "anything goes"',
+  why:`Pragmatism rejects God's-eye objectivity, so it looks like it must collapse into "any theory is as good as another".`,
+  fix:`Pragmatism is <b>subject-relative but not arbitrary</b>: knowledge is methodologically regulated praxis, disciplined by <b>success</b>. The "pragmatism = irrationalism" charge rests on the hidden assumption that only a God's-eye foundation prevents absurdity — which the authors deny.`},
+ {m:'Confusing correlation with causation (and missing the common cause)',
+  why:`Two variables move together, so one is assumed to cause the other.`,
+  fix:`Correlation can be accidental (lampposts & colon cancer) or driven by a <b>common cause</b> (smoking causes both yellow fingers <b>and</b> lung cancer). The test is whether <b>intervening</b> on one changes the other (Woodward).`},
+ {m:'Swapping necessary and sufficient conditions',
+  why:`The terms sound interchangeable and the definitions are easy to invert under pressure.`,
+  fix:`<b>Necessary</b>: effect cannot occur without it (HIV for AIDS). <b>Sufficient</b>: its presence guarantees the effect (train impact for death). Many causes (smoking → cancer) are <b>neither</b>. The INUS condition exists precisely to handle this.`},
+ {m:'Misreading "theory-laden" as "biased and therefore worthless"',
+  why:`"Laden" sounds like contamination, so students conclude observation is hopelessly subjective.`,
+  fix:`Theory-ladenness means observation is <b>shaped by</b> theory, not that it is mere prejudice. Science remains open to tests and revisable; the lesson is that there are no theory-<b>neutral</b> facts, hence underdetermination — not that evidence is useless.`},
+ {m:'Collapsing the context of discovery into the context of justification',
+  why:`Both seem to be "how science works", so the distinction feels redundant.`,
+  fix:`<b>Discovery</b> = the historical/psychological circumstances of inventing a theory (Newton's apple). <b>Justification</b> = the normative criteria for accepting it. Traditional empiricism said only justification is philosophy's business; Kuhn et al. dispute this.`},
+ {m:'Treating "model" and "theory" as synonyms',
+  why:`Both explain and predict, so they are used interchangeably.`,
+  fix:`A <b>model</b> is a partial, visualisable "mini-theory" that can be applied <b>directly</b> to concrete phenomena and may work without a full theory; it <b>mediates</b> between laws and phenomena. A <b>theory</b> is the broader logically interrelated system from which hypotheses are derived.`},
+ {m:'Thinking a law is just any true generalisation',
+  why:`Laws are generalisations, so any reliable generalisation seems lawlike.`,
+  fix:`Only <b>counterfactual-supporting</b>, necessary generalisations are laws. "Copper expands when heated" (holds even on the moon) is a law; "all coins in my pocket are silver" is an <b>accidental</b> generalisation, true but not necessary.`},
+ {m:'Believing science is sharply demarcated from common sense by a single criterion',
+  why:`Society treats "scientific" vs "unscientific" as a clean binary.`,
+  fix:`The authors argue the difference is one of <b>degree, not principle</b>: science is "organised common sense" — more systematic, reductive, objective, clear, revisable. The demarcation problem remains unsolved precisely because no single airtight criterion works.`}
+];
+
+const TABLES = [
+ {cap:'Deduction · Induction · Abduction',color:'var(--b4)',
+  head:['','Direction','Certainty','New knowledge?','Example'],
+  rows:[
+   ['<b>Deduction</b>','General → particular','Logical certainty (if valid & sound)','No — conclusion already in premises','All humans are mortal; Socrates is human; ∴ Socrates is mortal'],
+   ['<b>Induction</b>','Particular → general','No certainty; strength by degree','Yes — empirical generalisation','Many swans observed white → maybe all swans are white'],
+   ['<b>Abduction</b>','Facts → best explanation','No certainty; a possibility','Yes — hypothetical knowledge about causes','All CJD patients ate beef → beef may cause CJD']
+ ]},
+ {cap:'Realism · Idealism · Pragmatism',color:'var(--b2)',
+  head:['Position','What knowledge is','Theory of truth','Authors\u2019 verdict'],
+  rows:[
+   ['<b>Realism</b>','Pictures the objective world','Correspondence (theory matches world)','Impossible in literal sense — no God\u2019s-eye view'],
+   ['<b>Idealism / Relativism</b>','Subjective (or social) construction','Coherence (consistent with other knowledge)','Tends to arbitrary "anything goes"'],
+   ['<b>Pragmatism</b>','Functional, interactive — coping with the world','Success in action','Adopted — middle way, subject-relative but not arbitrary']
+ ]},
+ {cap:'Necessary vs Sufficient Conditions',color:'var(--b6)',
+  head:['Type','Meaning','Example (present)','Example (absent)'],
+  rows:[
+   ['<b>Necessary</b>','Effect cannot occur without it','HIV for AIDS','Smoking is not necessary for cancer'],
+   ['<b>Sufficient</b>','Its presence guarantees the effect','Train impact → death','Smoking is not sufficient for cancer'],
+   ['<b>INUS cause</b>','Insufficient, Non-redundant part of an Unnecessary but Sufficient cluster','Short circuit in a barn fire','—']
+ ]},
+ {cap:'Empirical vs Theoretical Laws',color:'var(--b5)',
+  head:['','Contains','Strength','Example'],
+  rows:[
+   ['<b>Empirical law</b>','Observables only','Captures phenomenal regularities; risks "trite facts"','Mendelian inheritance of eye colour'],
+   ['<b>Theoretical law</b>','Unobservables','Greater scope, anchoring & unification','Laws invoking genes / chromosomes'],
+   ['<b>Note</b>','Difference is gradual','Observables are theory-laden; unobservables verified indirectly','Newtonian mechanics unifies apples & planets']
+ ]},
+ {cap:'Context of Discovery vs Context of Justification',color:'var(--b4)',
+  head:['','Focus','Discipline (traditional view)','Key figures'],
+  rows:[
+   ['<b>Discovery</b>','How a theory was invented — historical, social, psychological circumstances','Psychology / sociology','Kuhn, Nickles (importance); Archimedes, Newton (examples)'],
+   ['<b>Justification</b>','Normative criteria for accepting a theory as true','Philosophy of science','Traditional empiricists'],
+   ['<b>Authors</b>','Boundary is fluid; both in play in the empirical cycle','Naturalistic epistemology','Quine']
+ ]},
+ {cap:'Real Laws vs Accidental Generalisations',color:'var(--b5)',
+  head:['','Holds necessarily?','Counterfactual-supporting?','Example'],
+  rows:[
+   ['<b>Real law</b>','Yes','Yes — would hold even on the moon','Copper expands when heated'],
+   ['<b>Accidental generalisation</b>','No','No','All the coins in my pocket are silver']
+ ]},
+ {cap:'Hierarchy of Language Levels (Box 1.4, after Losee)',color:'var(--b5)',
+  head:['Level (top → bottom)','Content','Example'],
+  rows:[
+   ['<b>1. Theories</b>','Deductive system, partly unobservable, linked to observation by correspondence rules','Kinetic gas theory'],
+   ['<b>2. Experimental laws</b>','Invariant relations between concepts; inductive generalisations','Boyle\u2019s law (PV = cT)'],
+   ['<b>3. Numeric values</b>','Assigning numbers to concepts','P = 1.4, V = 3.2'],
+   ['<b>4. Primary data</b>','Observations / instrument readings','Manometer reading'],
+   ['<b>Direction</b>','Bottom → top: predictive power increases; lower levels "interpret" higher ones','—']
+ ]},
+ {cap:'The Empirical Cycle at a Glance',color:'var(--b7)',
+  head:['Stage','What happens','Note'],
+  rows:[
+   ['<b>1. Observation</b>','Systematic, theory-laden perception; implicit hypotheses','No perception without concepts'],
+   ['<b>2. Induction / abduction</b>','Phrasing an explicit, testable hypothesis','Partly guesswork; not objectively certain'],
+   ['<b>3. Deduction</b>','Deriving predictions (often via operationalisation, e.g. IQ)','Predicting = explaining'],
+   ['<b>4. Testing</b>','Confronting predictions with <b>new</b> data','Confirmation or disconfirmation'],
+   ['<b>5. Evaluation</b>','Feedback → reject / expand / amend theory','Theory-laden; subjective; loops back to 2']
+ ]}
+];
+
+const CHECKLIST = [
+ {b:1,items:[
+  'I can state the demarcation problem and explain why it is unsolved.',
+  'I can explain unification & reduction as both triumph and source of unease.',
+  'I can outline science as both liberating (Popper) and oppressive (Marxist/feminist/postmodern) image.',
+  'I can state the relativist/sociological challenge and the authors\u2019 reply.',
+  'I can define epistemology and its role in philosophy of science.'
+ ]},
+ {b:2,items:[
+  'I can give the justified-true-belief definition and the problem it raises.',
+  'I can contrast realism (correspondence) and idealism (coherence) theories of truth.',
+  'I can explain relativism and social constructionism and why they trouble science.',
+  'I can explain the objectivity dilemma (no God\u2019s-eye view) and why literal realism fails.',
+  'I can state convergent realism and Laudan\u2019s objection (false-but-successful theories).',
+  'I can explain pragmatism/functional knowledge and how it avoids both extremes.'
+ ]},
+ {b:3,items:[
+  'I can explain Sellars\u2019 manifest vs scientific image and stereoscopic vision.',
+  'I can defend/qualify the claim that science is "organised common sense".',
+  'I can list and explain the six characteristics of scientific method.',
+  'I can explain why classification ("cutting nature at the joints") is not arbitrary.',
+  'I can explain testability and the determinacy of scientific concepts.'
+ ]},
+ {b:4,items:[
+  'I can define a deductive argument and distinguish validity from soundness.',
+  'I can define inductive arguments and what determines their strength.',
+  'I can state the problem of induction and Hume\u2019s habit conclusion.',
+  'I can use the raven paradox to show induction lacks a logic of confirmation.',
+  'I can define abduction and distinguish it from induction and deduction.',
+  'I can explain the context of discovery vs justification and the Kuhn objection.',
+  'I can explain naturalistic epistemology (Quine).'
+ ]},
+ {b:5,items:[
+  'I can explain why Bacon\u2019s "pure observation" is rejected.',
+  'I can explain theory-ladenness and underdetermination of theory by data.',
+  'I can give De Groot\u2019s definition of a theory and the role of derivability.',
+  'I can define a law and distinguish real laws from accidental generalisations (counterfactual test).',
+  'I can distinguish empirical from theoretical laws and explain unification.',
+  'I can define a model and explain how it mediates between laws and phenomena.',
+  'I can define operationalisation and give the IQ example.'
+ ]},
+ {b:6,items:[
+  'I can explain Hume\u2019s regularity view and why necessity is "in our heads".',
+  'I can explain the INUS condition with the barn-fire example.',
+  'I can distinguish necessary from sufficient conditions with examples.',
+  'I can explain causes vs correlations and the common-cause structure.',
+  'I can explain multiple, circular and context-dependent causation.',
+  'I can state Nagel\u2019s four conditions and the ceteris paribus/statistical rescues.',
+  'I can explain Woodward\u2019s interventionism.'
+ ]},
+ {b:7,items:[
+  'I can describe all five stages of the empirical cycle.',
+  'I can explain how the cycle integrates induction & deduction, discovery & justification.',
+  'I can explain why the cycle is never-ending and never definitive.'
+ ]}
+];
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+const branchColor = b => getComputedStyle(document.documentElement).getPropertyValue('--b'+b).trim();
+
+// Legend / filter
+const legendEl = document.getElementById('legend');
+let activeFilter = 'all';
+function buildLegend(){
+  const all = document.createElement('button');
+  all.className='active'; all.dataset.f='all';
+  all.innerHTML = `<span class="dot" style="background:var(--gold)"></span>All branches`;
+  all.onclick = ()=>setFilter('all',all);
+  legendEl.appendChild(all);
+  BRANCHES.forEach(br=>{
+    const b=document.createElement('button');
+    b.dataset.f=br.n;
+    b.innerHTML=`<span class="dot" style="background:${branchColor(br.n)}"></span>${br.n} · ${br.tag}`;
+    b.onclick=()=>setFilter(String(br.n),b);
+    legendEl.appendChild(b);
+  });
+}
+function setFilter(f,btn){
+  activeFilter=f;
+  [...legendEl.children].forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.branch').forEach(bl=>{
+    bl.classList.toggle('hidden', !(f==='all' || bl.dataset.b===f));
+  });
+}
+
+// Branches + concept cards
+const branchesEl=document.getElementById('branches');
+function buildBranches(){
+  let idx=0;
+  BRANCHES.forEach(br=>{
+    const col=branchColor(br.n);
+    const wrap=document.createElement('div');
+    wrap.className='branch'; wrap.dataset.b=br.n; wrap.id='branch'+br.n;
+    wrap.innerHTML=`
+      <div class="branch-head">
+        <div class="branch-badge" style="background:${col}">${br.n}</div>
+        <div>
+          <div class="tag" style="color:${col}">${br.tag}</div>
+          <h3>${br.title}</h3>
+        </div>
+      </div>
+      <div class="branch-narr" style="border-left-color:${col}">${br.narr}</div>
+      <div class="cards" id="cards-b${br.n}"></div>`;
+    branchesEl.appendChild(wrap);
+    const cardsEl=wrap.querySelector('#cards-b'+br.n);
+    CONCEPTS.filter(c=>c.b===br.n).forEach(c=>{
+      idx++;
+      const card=document.createElement('div');
+      card.className='card';
+      card.innerHTML=`
+        <div class="card-top">
+          <div class="card-idx" style="background:${col}">${idx}</div>
+          <div class="card-term">${c.t}</div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body"><div class="card-inner">
+          <div class="field-row fdef"><span class="flabel">Definition</span><p>${c.def}</p></div>
+          <div class="field-row fexp"><span class="flabel">Explanation</span><p>${c.exp}</p></div>
+          <div class="field-row fex"><span class="flabel">Example</span><p>${c.ex}</p></div>
+          <div class="exam-box">
+            <span class="flabel">Exam application</span>
+            <div class="exam-q">${c.q}</div>
+            <span class="ans-tag">Model answer</span>
+            <div class="exam-a">${c.a}</div>
+          </div>
+        </div></div>`;
+      const top=card.querySelector('.card-top');
+      top.onclick=()=>card.classList.toggle('open');
+      cardsEl.appendChild(card);
+    });
+  });
+}
+
+// Mistakes
+function buildMistakes(){
+  const z=document.getElementById('mistakes-list');
+  MISTAKES.forEach((m,i)=>{
+    const d=document.createElement('div');
+    d.className='mistake';
+    d.innerHTML=`
+      <div class="mhead"><span class="x">${i+1}</span>${m.m}</div>
+      <div class="mcol why"><span class="clab">Why it happens</span><p>${m.why}</p></div>
+      <div class="mcol fix"><span class="clab">Correct understanding</span><p>${m.fix}</p></div>`;
+    z.appendChild(d);
+  });
+}
+
+// Tables
+function buildTables(){
+  const z=document.getElementById('tables-zone');
+  TABLES.forEach(t=>{
+    const w=document.createElement('div');
+    w.className='tbl-wrap';
+    let thead='<tr>'+t.head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+    let tbody=t.rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+    w.innerHTML=`
+      <div class="tbl-cap"><span class="tdot" style="background:${t.color}"></span>${t.cap}</div>
+      <div class="tscroll"><table><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>`;
+    z.appendChild(w);
+  });
+}
+
+// Checklist
+let total=0, done=0;
+function buildChecklist(){
+  const z=document.getElementById('checklist-zone');
+  CHECKLIST.forEach(g=>{
+    const br=BRANCHES.find(b=>b.n===g.b);
+    const col=branchColor(g.b);
+    const grp=document.createElement('div');
+    grp.className='checkgroup';
+    grp.innerHTML=`<h4><span class="cdot" style="background:${col}"></span>Branch ${g.b} · ${br.tag}</h4>`;
+    g.items.forEach(it=>{
+      total++;
+      const row=document.createElement('div');
+      row.className='check';
+      row.innerHTML=`<div class="box">\u2713</div><div class="ctext">${it}</div>`;
+      row.onclick=()=>{
+        row.classList.toggle('done');
+        done += row.classList.contains('done')?1:-1;
+        updateProgress();
+      };
+      grp.appendChild(row);
+    });
+    z.appendChild(grp);
+  });
+  updateProgress();
+}
+function updateProgress(){
+  document.getElementById('prog-bar').style.width=(total?(done/total*100):0)+'%';
+  document.getElementById('prog-label').textContent=`${done} of ${total} mastered`;
+}
+
+buildLegend();
+buildBranches();
+buildMistakes();
+buildTables();
+buildChecklist();
+</script>
+</body>
+</html>
